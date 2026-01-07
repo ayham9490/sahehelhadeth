@@ -17,6 +17,20 @@ jobs:
             - name: Checkout
               uses: actions/checkout@v4
 
+            - name: Debug: show repo files
+              run: |
+                echo "Workspace: $GITHUB_WORKSPACE"
+                git rev-parse --abbrev-ref HEAD || true
+                git status --porcelain || true
+                ls -la
+                du -sh . || true
+
+            - name: Debug: show env
+              run: |
+                echo "GITHUB_REF=$GITHUB_REF"
+                echo "GITHUB_SHA=$GITHUB_SHA"
+                env | sort
+
             - name: Upload artifact for GitHub Pages
               uses: actions/upload-pages-artifact@v1
               with:
