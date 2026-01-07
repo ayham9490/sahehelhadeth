@@ -1,40 +1,43 @@
 name: Deploy to GitHub Pages
 
 on:
-    push:
-        branches:
-            - main
+  push:
+    branches:
+      - main
 
 permissions:
-    contents: read
-    pages: write
-    id-token: write
+  contents: read
+  pages: write
+  id-token: write
 
 jobs:
-    deploy:
-        runs-on: ubuntu-latest
-        steps:
-            - name: Checkout
-              uses: actions/checkout@v4
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-            - name: Debug: show repo files
-              run: |
-                echo "Workspace: $GITHUB_WORKSPACE"
-                git rev-parse --abbrev-ref HEAD || true
-                git status --porcelain || true
-                ls -la
-                du -sh . || true
+      - name: "Debug - show repo files"
+        shell: bash
+        run: |
+          echo "Workspace: $GITHUB_WORKSPACE"
+          git rev-parse --abbrev-ref HEAD || true
+          git status --porcelain || true
+          ls -la .
+          du -sh . || true
 
-            - name: Debug: show env
-              run: |
-                echo "GITHUB_REF=$GITHUB_REF"
-                echo "GITHUB_SHA=$GITHUB_SHA"
-                env | sort
+      - name: "Debug - show env"
+        shell: bash
+        run: |
+          echo "GITHUB_REF=$GITHUB_REF"
+          echo "GITHUB_SHA=$GITHUB_SHA"
+          env | sort
 
-            - name: Upload artifact for GitHub Pages
-              uses: actions/upload-pages-artifact@v1
-              with:
-                  path: "./"
+      - name: Upload artifact for GitHub Pages
+        uses: actions/upload-pages-artifact@v1
+        with:
+          path: './'
 
-            - name: Deploy to GitHub Pages
-              uses: actions/deploy-pages@v1
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v1
+

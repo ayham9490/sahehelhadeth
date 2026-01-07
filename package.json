@@ -7,7 +7,8 @@
     "start": "python -m http.server 8000",
     "dev": "python -m http.server 8000",
     "build": "echo 'No build step required for static site'",
-    "test": "echo 'Open http://localhost:8000 in your browser'"
+    "test": "echo 'Open http://localhost:8000 in your browser'",
+    "open-site": "start \"\" \"https://ayham9490.github.io/sahehelhadeth/\""
   },
   "keywords": [
     "hadith",
