@@ -1,0 +1,33 @@
+{
+  "name": "hadith-analyzer",
+  "version": "1.0.0",
+  "description": "تطبيق ويب شامل لتحليل وتصحيح الأحاديث النبوية وفق منهج أهل السنة والجماعة",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000",
+    "build": "echo 'No build step required for static site'",
+    "test": "echo 'Open http://localhost:8000 in your browser'"
+  },
+  "keywords": [
+    "hadith",
+    "islam",
+    "sunnah",
+    "hadith-analysis",
+    "islamic-studies",
+    "arabic",
+    "web-application"
+  ],
+  "author": "Hadith Analyzer Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "."
+  },
+  "bugs": {
+    "url": "."
+  },
+  "homepage": ".",
+  "devDependencies": {},
+  "dependencies": {}
+}

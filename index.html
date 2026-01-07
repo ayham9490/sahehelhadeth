@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="تطبيق ويب شامل لتحليل وتصحيح الأحاديث النبوية وفق منهج أهل السنة والجماعة">
+    <meta name="keywords" content="الحديث النبوي, تحليل الحديث, تصحيح الحديث, السنة النبوية, علم الحديث">
+    <meta name="author" content="نظام تحليل الأحاديث النبوية">
+    
+    <title>نِظَامُ تَحْلِيلِ وَتَصْحِيحِ الأَحَادِيثِ النَّبَوِيَّةِ</title>
+    
+    <!-- خط الأميري العربي -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- ملفات CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- أيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- الشريط العلوي للتنقل -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="navbar-brand" data-page="home">
+                <i class="fas fa-book-open brand-icon"></i>
+                <span class="arabic-text">مَكْتَبَةُ الأَحَادِيثِ</span>
+            </a>
+            
+            <ul class="navbar-nav">
+                <li>
+                    <a href="#" class="nav-link active" data-page="home">
+                        <i class="fas fa-home nav-icon"></i>
+                        <span class="arabic-text">الرَّئِيسِيَّةُ</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link" data-page="search">
+                        <i class="fas fa-search nav-icon"></i>
+                        <span class="arabic-text">الْبَحْثُ</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link" data-page="analyze">
+                        <i class="fas fa-microscope nav-icon"></i>
+                        <span class="arabic-text">التَّحْلِيلُ</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link" data-page="browse">
+                        <i class="fas fa-list nav-icon"></i>
+                        <span class="arabic-text">التَّصَفُّحُ</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link" data-page="narrators">
+                        <i class="fas fa-users nav-icon"></i>
+                        <span class="arabic-text">الرُّوَاةُ</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link" data-page="books">
+                        <i class="fas fa-book nav-icon"></i>
+                        <span class="arabic-text">الْكُتُبُ</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link" data-page="admin">
+                        <i class="fas fa-cog nav-icon"></i>
+                        <span class="arabic-text">الإِدَارَةُ</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content" id="mainContent">
+        <!-- سيتم تحميل المحتوى هنا عبر JavaScript -->
+    </main>
+
+    <!-- التذييل -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-text arabic-text">
+                <i class="fas fa-copyright"></i>
+                <span>سَنَةُ 1446هـ - 2025م</span>
+                <span>نِظَامُ تَحْلِيلِ وَتَصْحِيحِ الأَحَادِيثِ النَّبَوِيَّةِ</span>
+                <span>تَطْبِيقٌ إِلِكْتْرُونِيٌّ لِعِلْمِ الحَدِيثِ وَمَنْهَجِ أَهْلِ السُّنَّةِ وَالْجَمَاعَةِ</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ملفات JavaScript -->
+    <script src="js/database.js"></script>
+    <script src="js/app.js"></script>
+    
+    <!-- ملفات مكتبة jsPDF للتصدير إلى PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    
+    <!-- ملفات مكتبة html2canvas للتقاط الصور -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script>
+        // بدء التطبيق عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحميل الصفحة الرئيسية افتراضياً
+            if (window.hadithApp) {
+                window.hadithApp.loadPage('home');
+            }
+            
+            // إضافة تأثيرات بصرية
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // مراقبة العناصر للظهور تدريجياً
+            setTimeout(() => {
+                const animatedElements = document.querySelectorAll('.stat-card, .feature-card, .hadith-card, .book-card');
+                animatedElements.forEach((el, index) => {
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateY(30px)';
+                    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    el.style.transitionDelay = `${index * 0.1}s`;
+                    observer.observe(el);
+                });
+            }, 100);
+        });
+    </script>
+</body>
+</html>
